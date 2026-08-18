@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "author": "Maiadah Hamood",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 150.6, "left": -256.4, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -144, "left": -235.16, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -284, "left": 117.42, "attrs": {} },
+    { "type": "wokwi-gas-sensor", "id": "gas1", "top": -275.7, "left": -108.2, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -316.5,
+      "left": 244.2,
+      "attrs": { "temperature": "64.5", "humidity": "87" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -72.85,
+      "left": -48,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 40.8,
+      "left": 30.6,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -201.4, "left": 374.4, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -272.4,
+      "left": 531.8,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -196.8,
+      "left": 527.45,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": -188,
+      "left": 1.1,
+      "attrs": { "common": "cathode" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -24.85,
+      "left": -48,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r4",
+      "top": 13.55,
+      "left": -48,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-text",
+      "id": "text1",
+      "top": -384,
+      "left": 0,
+      "attrs": { "text": "Smart Home System" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir1:GND", "bb1:tn.50", "black", [ "v201.6", "h172.54", "v115.3" ] ],
+    [ "bb1:tp.1", "esp:5V", "red", [ "v0.3", "h-48.8", "v-48" ] ],
+    [ "bb1:tn.1", "esp:GND.1", "black", [ "v-0.1", "h-58.4", "v-105.6" ] ],
+    [ "pir1:OUT", "esp:23", "green", [ "v86.4", "h-297.74" ] ],
+    [ "gas1:VCC", "pir1:VCC", "red", [ "h19.2", "v37.5", "h105.6" ] ],
+    [ "gas1:AOUT", "esp:34", "#8f4814", [ "h9.6", "v-48", "h-307.2", "v230.4" ] ],
+    [ "pir1:VCC", "bb1:tp.48", "red", [ "v211.2", "h182.4" ] ],
+    [ "gas1:GND", "pir1:GND", "black", [ "h57.6", "v76", "h86.4", "v-9.6" ] ],
+    [ "dht1:VCC", "bb1:tp.42", "red", [ "v124.8", "h-105.6" ] ],
+    [ "dht1:GND", "bb1:tn.45", "black", [ "v0" ] ],
+    [
+      "dht1:SDA",
+      "esp:32",
+      "violet",
+      [ "v28.8", "h-38.3", "v-124.8", "h-480", "v38.4", "v201.6" ]
+    ],
+    [ "ldr1:VCC", "bb1:tp.46", "red", [ "h48", "v153.6", "h-268.8" ] ],
+    [ "ldr1:GND", "bb1:tn.41", "black", [ "h28.8", "v124.4", "h-259.2" ] ],
+    [ "esp:35", "ldr1:AO", "green", [ "h-76.65", "v-268.8", "h892.8", "v297.6" ] ],
+    [ "bz1:1", "bb1:tn.25", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:21", "green", [ "v9.6", "h-163.6", "v-201.6" ] ],
+    [ "relay1:VCC", "dht1:VCC", "red", [ "h-115.2" ] ],
+    [ "relay1:GND", "dht1:GND", "black", [ "h-86.4", "v-0.4" ] ],
+    [ "relay1:IN", "esp:19", "purple", [ "h-163.2", "v115", "h-9.6" ] ],
+    [ "led2:A", "r2:1", "green", [ "v0" ] ],
+    [ "led2:C", "dht1:GND", "green", [ "v19.2", "h-239.6", "v19.2", "h-19.2" ] ],
+    [ "relay1:COM", "dht1:VCC", "green", [ "h39.6", "v-49.4", "h-201.6", "v67.2", "h-67.2" ] ],
+    [ "r2:2", "relay1:NO", "green", [ "h0" ] ],
+    [ "rgb1:COM", "esp:GND.2", "green", [ "v18.8", "h0.1" ] ],
+    [ "rgb1:R", "r1:2", "red", [ "v0" ] ],
+    [ "r1:1", "esp:5", "red", [ "v0", "h-38.4", "v38.4" ] ],
+    [ "rgb1:G", "r3:2", "green", [ "v0" ] ],
+    [ "r3:1", "esp:4", "green", [ "v0", "h-67.2", "v19.2" ] ],
+    [ "rgb1:B", "r4:2", "blue", [ "v0" ] ],
+    [ "r4:1", "esp:2", "blue", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

@@ -1,0 +1,12 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+WiFi
+BlynkESP32_BT_WF
+DHT11
+DHT sensor library
+DHT22
+UniversalTelegramBot
+WiFiWebServer
+ArduinoJson
+SimpleWiFiClient
